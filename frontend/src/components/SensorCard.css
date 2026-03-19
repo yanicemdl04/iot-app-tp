@@ -1,0 +1,209 @@
+.sensor-card {
+  position: relative;
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sensor-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-color);
+  border-radius: 24px 24px 0 0;
+  opacity: 0.8;
+}
+
+.card-background {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--card-color) 0%, transparent 70%);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--card-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.sensor-icon {
+  font-size: 1.8rem;
+  color: white;
+}
+
+.card-status {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.value-container {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.sensor-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.sensor-unit {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 0.2rem;
+}
+
+.trend-indicator {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-left: auto;
+}
+
+.card-footer {
+  margin-top: auto;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.sensor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .sensor-card {
+    padding: 1rem;
+  }
+
+  .sensor-value {
+    font-size: 1.75rem;
+  }
+
+  .icon-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sensor-icon {
+    font-size: 1.25rem;
+  }
+
+  .card-status {
+    font-size: 0.76rem;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+  }
+}
+
+/* Tablettes */
+@media (min-width: 481px) and (max-width: 768px) {
+  .sensor-card {
+    padding: 1.2rem;
+  }
+
+  .sensor-value {
+    font-size: 2rem;
+  }
+
+  .icon-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+
+  .sensor-icon {
+    font-size: 1.5rem;
+  }
+}
+
+/* Petits ordinateurs portables */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sensor-card {
+    padding: 1.3rem;
+  }
+
+  .sensor-value {
+    font-size: 2.25rem;
+  }
+}
+
+/* Ordinateurs de bureau */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .sensor-card {
+    padding: 1.4rem;
+  }
+
+  .sensor-value {
+    font-size: 2.35rem;
+  }
+}
+
+/* Ecrans tres larges */
+@media (min-width: 1201px) {
+  .sensor-card {
+    padding: 1.5rem;
+  }
+
+  .sensor-value {
+    font-size: 2.5rem;
+  }
+}
